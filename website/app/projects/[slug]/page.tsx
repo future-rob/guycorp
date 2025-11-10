@@ -1,8 +1,8 @@
-import { getProjectBySlug, getProjects, type Project } from '@/lib/sanity';
-import Image from 'next/image';
-import Link from 'next/link';
-import { urlFor } from '@/lib/sanity';
-import { notFound } from 'next/navigation';
+import { getProjectBySlug, getProjects } from "@/lib/sanity";
+import Image from "next/image";
+import Link from "next/link";
+import { urlFor } from "@/lib/sanity";
+import { notFound } from "next/navigation";
 import {
   Box,
   Container,
@@ -10,10 +10,9 @@ import {
   Text,
   Badge,
   SimpleGrid,
-  Link as ChakraLink,
   Wrap,
   WrapItem,
-} from '@chakra-ui/react';
+} from "@chakra-ui/react";
 
 export async function generateStaticParams() {
   const projects = await getProjects();
@@ -37,17 +36,31 @@ export default async function ProjectDetailPage({
   return (
     <Box minH="100vh" bg="white">
       {/* Header */}
-      <Box as="header" bg="#1a2d4a" color="white" py={8} px={{ base: 6, md: 12, lg: 24 }}>
+      <Box
+        as="header"
+        bg="#1a2d4a"
+        color="white"
+        py={8}
+        px={{ base: 6, md: 12, lg: 24 }}
+      >
         <Container maxW="7xl">
-          <ChakraLink
-            as={Link}
+          <Link
             href="/projects"
-            fontSize="lg"
-            _hover={{ opacity: 0.8 }}
+            style={{
+              fontSize: "1.125rem",
+              textDecoration: "none",
+              display: "inline-block",
+            }}
+            className="back-link"
           >
             ← Back to Projects
-          </ChakraLink>
-          <Heading as="h1" fontSize={{ base: "4xl", md: "5xl" }} fontWeight="bold" mt={4}>
+          </Link>
+          <Heading
+            as="h1"
+            fontSize={{ base: "4xl", md: "5xl" }}
+            fontWeight="bold"
+            mt={4}
+          >
             {project.title}
           </Heading>
         </Container>
@@ -56,7 +69,7 @@ export default async function ProjectDetailPage({
       {/* Project Content */}
       <Container maxW="4xl" px={{ base: 6, md: 12, lg: 24 }} py={16}>
         {/* Project Meta */}
-        <Wrap spacing={4} mb={8} fontSize="sm" color="gray.600">
+        <Wrap mb={8} fontSize="sm" color="gray.600">
           {project.category && (
             <WrapItem>
               <Badge bg="gray.100" px={3} py={1} borderRadius="md">
@@ -82,7 +95,13 @@ export default async function ProjectDetailPage({
             <>
               {project.tags.map((tag) => (
                 <WrapItem key={tag}>
-                  <Badge bg="#fef9c3" color="#166534" px={3} py={1} borderRadius="md">
+                  <Badge
+                    bg="#fef9c3"
+                    color="#166534"
+                    px={3}
+                    py={1}
+                    borderRadius="md"
+                  >
                     {tag}
                   </Badge>
                 </WrapItem>
@@ -125,10 +144,16 @@ export default async function ProjectDetailPage({
         {/* Project Images Gallery */}
         {project.images && project.images.length > 0 && (
           <Box mb={12}>
-            <Heading as="h2" fontSize="2xl" fontWeight="semibold" color="gray.900" mb={6}>
+            <Heading
+              as="h2"
+              fontSize="2xl"
+              fontWeight="semibold"
+              color="gray.900"
+              mb={6}
+            >
               Project Images
             </Heading>
-            <SimpleGrid columns={{ base: 1, md: 2 }} spacing={6}>
+            <SimpleGrid columns={{ base: 1, md: 2 }}>
               {project.images.map((image, index) => (
                 <Box
                   key={index}
@@ -165,5 +190,3 @@ export default async function ProjectDetailPage({
     </Box>
   );
 }
-
-

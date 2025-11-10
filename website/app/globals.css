@@ -20,3 +20,12 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+/* Back link hover effect */
+.back-link {
+  transition: opacity 0.2s;
+}
+
+.back-link:hover {
+  opacity: 0.8;
+}
